@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}<section class="card"><h1>Suggested donation matches</h1>
+<p>Only matching resource categories are considered. Scores are heuristic ranking scores, not probabilities.</p>
+{% if pairs %}<div class="table-wrap"><table><tr><th>Donor</th><th>Donation</th><th>Shelter</th><th>Request</th><th>Match score</th></tr>
+{% for p in pairs %}<tr><td>{{p.donation.donor}}</td><td>{{p.donation.resource}} · {{p.donation.quantity}}</td><td>{{p.request.shelter}}</td><td>{{p.request.quantity}}</td><td>{{p.score}}</td></tr>{% endfor %}</table></div>
+{% else %}<p>No compatible donation/request pairs yet. Add a donation and a request for the same resource.</p>{% endif %}</section>{% endblock %}

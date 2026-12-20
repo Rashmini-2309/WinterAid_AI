@@ -1,0 +1,8 @@
+Flask
+pandas
+numpy
+scikit-learn
+matplotlib
+joblib
+boto3
+python-dotenv

@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero"><h1>Connect resources with people who need them.</h1>
+<p>Coordinate food and winter essentials donations with shelters and community organizations.</p></section>
+<div class="grid">
+<section class="card"><h2>Donate a resource</h2><form method="post" action="/donate">
+<label>Donor / organization<input name="donor" required></label>
+<label>Resource<select name="resource"><option>Food</option><option>Blankets</option><option>Warm Clothing</option></select></label>
+<label>Quantity (meals/items)<input type="number" min="1" name="quantity" required></label>
+<label>Location<input name="location" placeholder="e.g. Hyderabad" required></label>
+<label>Hours since preparation (food only)<input type="number" min="0" step="0.5" name="prepared_hours" value="0"></label>
+<button>Submit donation</button></form></section>
+<section class="card"><h2>Request resources</h2><form method="post" action="/request">
+<label>Shelter / NGO name<input name="shelter" required></label>
+<label>Resource<select name="resource"><option>Food</option><option>Blankets</option><option>Warm Clothing</option></select></label>
+<label>Quantity needed<input type="number" min="1" name="quantity" required></label>
+<label>Number of beneficiaries<input type="number" min="1" name="beneficiaries" required></label>
+<label>Location<input name="location" placeholder="e.g. Hyderabad" required></label>
+<button>Submit request</button></form></section></div>
+<section class="card"><h2>Recent donations</h2>{% if donations %}<div class="table-wrap"><table><tr><th>Donor</th><th>Resource</th><th>Quantity</th><th>Location</th><th>Status</th></tr>{% for d in donations %}<tr><td>{{d.donor}}</td><td>{{d.resource}}</td><td>{{d.quantity}}</td><td>{{d.location}}</td><td>{{d.status}}</td></tr>{% endfor %}</table></div>{% else %}<p>No donations yet.</p>{% endif %}</section>
+<section class="card"><h2>Open requests</h2>{% if requests %}<div class="table-wrap"><table><tr><th>Shelter</th><th>Resource</th><th>Quantity</th><th>Beneficiaries</th><th>Priority</th></tr>{% for r in requests %}<tr><td>{{r.shelter}}</td><td>{{r.resource}}</td><td>{{r.quantity}}</td><td>{{r.beneficiaries}}</td><td><span class="tag">{{r.urgency}}</span></td></tr>{% endfor %}</table></div>{% else %}<p>No requests yet.</p>{% endif %}</section>
+{% endblock %}

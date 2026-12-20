@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}<section class="card narrow"><h1>Demand prediction</h1>
+<p>Enter shelter information to get a demonstration estimate.</p>
+<form method="post">
+<label>Resource<select name="resource"><option>Food</option><option>Blankets</option><option>Warm Clothing</option></select></label>
+<label>Beneficiaries<input type="number" min="1" name="beneficiaries" required></label>
+<label>Previous demand (quantity)<input type="number" min="0" name="previous_demand" required></label>
+<label>Temperature (°C)<input type="number" step="0.1" name="temperature" required></label>
+<button>Predict demand</button></form>
+{% if result %}<div class="result"><h2>{{result.predicted_quantity}} units</h2><p>Demand level: <strong>{{result.demand_level}}</strong></p><small>{{result.notice}}</small></div>{% endif %}
+</section>{% endblock %}
