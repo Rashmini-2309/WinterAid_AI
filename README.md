@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # WinterAid AI
 AI-assisted food and winter essentials donation coordination demo.
 
@@ -24,3 +25,7 @@ The demand model is trained on synthetic demonstration data. Its predictions are
 - Add authenticated user roles.
 - Integrate AWS S3, DynamoDB, Lambda and Amazon Bedrock with appropriate credentials and permissions.
 - Add delivery status tracking and safe food-handling validation.
+=======
+# WinterAid_AI
+AI-powered food and winter essentials donation management platform
+>>>>>>> origin/main
